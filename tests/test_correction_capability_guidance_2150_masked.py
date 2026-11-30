@@ -106,9 +106,9 @@ def test_general_notice_leads_with_the_2150_refresh_only_for_who_grants() -> Non
         notice,
         (
             "**Exige ação da operadora (2.15.0):** atualizar o plugin instalado",
-            "só para quem concede a capacidade `reiniciar_por_correcao`",
+            "só para quem administra a rotina por `preparar_autorizacao`",
+            "o enum de capacidades ganhou `reiniciar_por_correcao`",
             "**Refresh do conector e conversa nova**",
-            "o enum de capacidades ganhou um valor",
             "a rotina não precisa",
             "O domínio novo `reinicio_por_correcao` é da rotina",
             "**Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` "
@@ -126,7 +126,9 @@ def test_owner_side_who_grants_where_it_acts_and_how_to_grant_and_revoke() -> No
         text,
         (
             "O backend já está publicado",
-            "**Refresh do conector e conversa nova** só na conta de quem concede",
+            "**Refresh do conector e conversa nova** na conta de quem administra a rotina por "
+            "`preparar_autorizacao` (concede, mantém, reduz ou suspende uma rotina que tenha a "
+            "capacidade",
             "a rotina não precisa",
             # O que libera.
             "A rotina reinicia **sozinha, caso a caso**",
@@ -177,7 +179,7 @@ def test_owner_side_what_stays_human_what_does_not_exist_and_the_brakes() -> Non
             "(2) Verificação do código da correção",
             "declarado pela rotina",
             "a trilha registra o que foi declarado",
-            "Revogar ou suspender a rotina: tem prioridade sobre os reinícios em andamento",
+            "Revogar ou suspender a rotina: passa à frente dos reinícios novos",
             "os novos recebem `authorization_change_busy`",
             "O interruptor global do serviço, que **não é ato da proprietária** (é da engenharia)",
             "`correction_capability_disabled`",
@@ -224,7 +226,8 @@ def test_routine_envelope_fields_order_receipt_and_replay() -> None:
             "`requires_case_data: true` é caso legado",
             "`correction_snapshot` (o que o caso tem depois do reinício)",
             "`enqueue_case_workflow` com o `input_snapshot` e o `expected_snapshot` novos",
-            "reinicie primeiro os casos afetados da empresa e só depois enfileire",
+            "reinicie e refaça primeiro os casos afetados de admissão, rescisão e férias da "
+            "empresa",
         ),
     )
     # Replay: recibo com `replayed: true`, mas só com o acesso atual; corpo diferente é recusado.
@@ -269,7 +272,6 @@ def test_routine_refusals_are_classified_by_conduct() -> None:
             "`correction_capability_message_requires_code`",
             "`invalid_operational_request`",
             "`correction_restart_case_mismatch`",
-            "`caso_inexistente_ou_nao_autorizado`",
             "`correction_capability_request_ref_conflict`",
             "`correction_capability_candidate_not_published`",
         ),
@@ -284,7 +286,14 @@ def test_routine_refusals_are_classified_by_conduct() -> None:
             "vale de novo quando ela voltar a ser",
             "`correction_capability_grant_origin_unrecorded`",
             "`correction_capability_requires_routine`",
+            "`acesso_aguardando_aprovacao_ou_revogado`",
+            "`credencial_expirada_ou_revogada`",
+            "`caso_inexistente_ou_nao_autorizado`",
+            "o que inclui perda de acesso",
+            "ou até uma proprietária ativa revogar e conceder de novo",
             "Não insista",
+            "Em qualquer outro `code` ou erro não listado aqui, pare e avise a proprietária, "
+            "pela Caixa, com o código, sem repetir",
         ),
     )
     # O que é "repita depois" não está entre os de "parar", e vice-versa.
@@ -374,7 +383,7 @@ def test_plugin_mirrors_the_release() -> None:
             "`reinicio_por_correcao` (rotina, domínio novo",
             "O backend já está publicado (ADR-045)",
             "**Capacidade nova `reiniciar_por_correcao`**",
-            "**Refresh do conector e conversa nova** só na conta de quem concede",
+            "**Refresh do conector e conversa nova** só na conta de quem administra a rotina",
             "a rotina não precisa de Refresh",
             "**Só a proprietária acrescenta** a capacidade",
             "`loki.case-restart-correction/1`",
@@ -391,7 +400,7 @@ def test_plugin_mirrors_the_release() -> None:
         in (workflows[workflows.index("## 2.14.0:") : workflows.index("## 2.15.0:")])
     )
     assert "Na 2.15.0" in skill and "Só a proprietária acrescenta a capacidade" in skill
-    assert "Refresh do conector e conversa nova só na conta de quem concede" in skill
+    assert "Refresh do conector e conversa nova só na conta de quem administra a rotina" in skill
     assert "`reiniciar_por_correcao` (2.15.0)" in capacities
     assert "é exclusiva de conta de automação" in capacities
     assert "só a proprietária a acrescenta" in capacities
@@ -411,3 +420,59 @@ def test_plugin_mirrors_the_release() -> None:
     assert (PLUGIN / "SKILL.md").read_bytes() == (
         PLUGIN / "skills/loki-bootstrap/SKILL.md"
     ).read_bytes()
+
+
+def test_review_fixes_conduct_refresh_brakes_and_audience() -> None:
+    text = capacity()
+    fix = bullet(text, "Corrigir a chamada")
+    assert "`caso_inexistente_ou_nao_autorizado`" not in fix
+    assert (
+        "`lifecycle_authorization_revoked` (o acesso da rotina caiu entre a checagem de fora"
+        in text
+    )
+    assert "é o que chega no caso comum da suspensão" in text
+    assert_all(
+        fix,
+        (
+            "se o caso segue em revisão e a correção ainda o afeta, repita uma vez com o "
+            "`correction_snapshot` atual e `request_ref` novo; se mudar de novo, pare e avise "
+            "a proprietária",
+            "repetir em laço atropela uma revisão em andamento",
+            "nunca troque `correction_kind` para `harness` para passar: o tipo declara de quem "
+            "é a correção",
+        ),
+    )
+    assert "se persistir por mais de 1 hora, pare de repetir e avise a proprietária" in bullet(
+        text, "Repetir depois"
+    )
+    assert "pare e avise a engenharia, pela Caixa, com o código" in text
+    intro = read(NEW)[: read(NEW).index(flat(CAPACITY_TITLE))]
+    assert_all(
+        intro,
+        (
+            "Pela **rotina**, um caso refeito por correção só se refaz por um dos dois caminhos",
+            "O reinício humano (`restart_case` pela pessoa com `decidir_chat`) não muda",
+            "toda conduta abaixo (o que repetir, corrigir ou avisar) é da rotina",
+        ),
+    )
+    assert (
+        "reinicie e refaça primeiro os casos afetados de admissão, rescisão e férias da empresa "
+        "e só depois enfileire a folha; job enfileirado por pessoa também bloqueia (repita depois)"
+    ) in text
+    owner_text = owner()
+    assert_all(
+        owner_text,
+        (
+            "na conta de quem administra a rotina por `preparar_autorizacao` (concede, mantém, "
+            "reduz ou suspende uma rotina que tenha a capacidade",
+            "Conceder em folha mensal ou férias amplia o reinício automático, que antes valia "
+            "só no dia a dia de admissão e rescisão; é decisão da proprietária, por empresa e "
+            "processo",
+            "passa à frente dos reinícios novos (os que já estão em execução terminam)",
+            "Em rotina com mais de 500 concessões, `preparar_autorizacao` recusa (inclusive "
+            "para suspender): use `prepare_authorization_removal`, até 100 empresas por "
+            "chamada, ou peça à engenharia o interruptor global ou a revogação da credencial",
+            "ou até uma proprietária ativa revogar e conceder de novo a capacidade",
+        ),
+    )
+    assert "tem prioridade sobre os reinícios em andamento" not in owner_text

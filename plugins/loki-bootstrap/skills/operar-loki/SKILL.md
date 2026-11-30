@@ -543,7 +543,7 @@ Na 2.15.0 (“2.15.0: reinício por correção como capacidade”), a proprietá
 rotina a capacidade `reiniciar_por_correcao` (ADR-045, já publicada): a rotina reinicia
 sozinha, caso a caso, um caso em `aguardando_revisao` citando o `CL-N`, por
 `receive_case_data` com `loki.case-restart-correction/1`, sem lista nem teto. **Sem ferramenta
-nova; Refresh do conector e conversa nova só na conta de quem concede** (o enum de capacidades
+nova; Refresh do conector e conversa nova só na conta de quem administra a rotina por `preparar_autorizacao`** (o enum de capacidades
 de `preparar_autorizacao` ganhou um valor), além de atualizar o plugin; a rotina não precisa de
 Refresh. Só a proprietária acrescenta a capacidade; aprovar, entregar e cancelar seguem com
 pessoa. O roteiro da rotina está no domínio `reinicio_por_correcao`.

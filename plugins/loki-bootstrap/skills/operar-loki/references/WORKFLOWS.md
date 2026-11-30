@@ -1628,7 +1628,7 @@ Texto completo em `aprovacoes` (proprietária) e em `reinicio_por_correcao` (rot
 novo, que reúne o roteiro do lote da 2.14.0 e o envelope novo) de `loki_obter_instrucoes`.
 O backend já está publicado (ADR-045). **Capacidade nova `reiniciar_por_correcao`**: o enum de
 capacidades de `preparar_autorizacao` ganhou um valor, então **Refresh do conector e
-conversa nova** só na conta de quem concede, além de atualizar o plugin; a rotina não
+conversa nova** só na conta de quem administra a rotina por `preparar_autorizacao`, além de atualizar o plugin; a rotina não
 precisa de Refresh (o envelope viaja em `receive_case_data`).
 
 - **O que libera.** A rotina reinicia sozinha, caso a caso, de forma simples (payload
@@ -1652,7 +1652,9 @@ precisa de Refresh (o envelope viaja em `receive_case_data`).
   `correction_restart_company_job_pending` (job de folha da empresa na fila): use o
   `retry_after_seconds` devolvido. **Parar e avisar a proprietária:**
   `correction_capability_not_granted`, `lifecycle_authorization_revoked`,
-  `correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded`.
+  `correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded`,
+  `acesso_aguardando_aprovacao_ou_revogado`, `credencial_expirada_ou_revogada`,
+  `caso_inexistente_ou_nao_autorizado`.
   **Corrigir a chamada:** `case_snapshot_changed`, `correction_capability_message_requires_code`,
   `invalid_operational_request`, `correction_capability_request_ref_conflict`. Serviço
   desligado: `correction_capability_disabled` (engenharia).

@@ -6,9 +6,8 @@ Atualizações devem ser imperceptíveis para a operadora: mostre este aviso uma
 curto. O Loki pode chegar em partes: cada item vale quando a resposta servida mostrar o sinal indicado; sem o sinal,
 siga a orientação anterior do mesmo domínio.
 
-**Exige ação da operadora (2.15.0):** atualizar o plugin instalado e, só para quem concede a
-capacidade `reiniciar_por_correcao` (a proprietária, por `preparar_autorizacao`: o enum de
-capacidades ganhou um valor), **Refresh do conector e conversa nova**; a rotina não precisa.
+**Exige ação da operadora (2.15.0):** atualizar o plugin instalado e, só para quem administra a rotina por
+`preparar_autorizacao` (o enum de capacidades ganhou `reiniciar_por_correcao`), **Refresh do conector e conversa nova**; a rotina não precisa.
 O domínio novo `reinicio_por_correcao` é da rotina.
 
 **Vale quando o Loki for publicado:** nada pendente; o backend da capacidade já está publicado.

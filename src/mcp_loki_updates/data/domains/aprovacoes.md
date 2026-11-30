@@ -273,7 +273,9 @@ anterior**: o reinício muda o censo de eventos e a publicação recusa (falha f
 
 O backend já está publicado. A capacidade vale quando o schema servido de
 `preparar_autorizacao` listar `reiniciar_por_correcao` (o enum de capacidades ganhou um
-valor): **Refresh do conector e conversa nova** só na conta de quem concede; a rotina não
+valor): **Refresh do conector e conversa nova** na conta de quem administra a rotina por
+`preparar_autorizacao` (concede, mantém, reduz ou suspende uma rotina que tenha a capacidade:
+ele substitui a lista inteira e reenvia o valor); a rotina não
 precisa (o envelope viaja em `receive_case_data`). O roteiro da rotina está no domínio
 `reinicio_por_correcao`, que ela lê (esta página, não: exige `decidir_chat`).
 
@@ -282,7 +284,9 @@ preservado), um caso parado em `aguardando_revisao`, citando o código da corre�
 (`CL-N`). Não há autorização por lote, lista de casos nem teto de volume: a concessão **é**
 o ato humano, por empresa e processo, até ser revogada. Tem efeito em `admissao`,
 `rescisao`, `ferias` e `folha_mensal`; concedida em outro processo é inerte (a rotina recebe
-`correction_capability_process_not_supported`). Exige também `consultar` e `operar_casos`
+`correction_capability_process_not_supported`). Conceder em folha mensal ou férias amplia o
+reinício automático, que antes valia só no dia a dia de admissão e rescisão; é decisão da
+proprietária, por empresa e processo. Exige também `consultar` e `operar_casos`
 no mesmo processo. É exclusiva de conta de automação: pessoa recebe
 `capacidade_exclusiva_de_automacao`, e `preparar_acesso_tecnico` não a concede
 (`capacidade_concedida_so_por_autorizacao`).
@@ -315,7 +319,8 @@ confirmação humana antes de aplicar):
 ou `preparar_autorizacao` sem a capacidade, ou suspender a rotina; vale a qualquer
 administradora. A concessão vale enquanto quem a concedeu for proprietária ativa: se deixar
 de ser, a rotina recebe `correction_capability_grantor_not_owner` e para até ela voltar a ser
-proprietária ativa (o servidor a relê a cada reinício). Sem origem registrada,
+proprietária ativa (o servidor a relê a cada reinício) ou até uma proprietária ativa revogar e
+conceder de novo a capacidade (a origem é a última mudança que a introduziu). Sem origem registrada,
 `correction_capability_grant_origin_unrecorded`.
 
 **Continua humano.** Aprovar, entregar e cancelar. O reinício preserva os dados do caso e o
@@ -328,9 +333,11 @@ reinicia, recalcula, revisa, reinicia é do cliente da API, e o servidor não o 
 limita. (2) Verificação do código da correção: ele é declarado pela rotina e a trilha
 registra o que foi declarado; quem responde por ele é quem concedeu a capacidade.
 
-**Os freios.** (1) Revogar ou suspender a rotina: tem prioridade sobre os reinícios em
-andamento, e os novos recebem `authorization_change_busy` (repetível) enquanto a mudança
-espera. (2) O interruptor global do serviço, que **não é ato da proprietária** (é da
+**Os freios.** (1) Revogar ou suspender a rotina: passa à frente dos reinícios novos (os
+que já estão em execução terminam), e os novos recebem `authorization_change_busy` (repetível)
+enquanto a mudança espera. Em rotina com mais de 500 concessões, `preparar_autorizacao` recusa
+(inclusive para suspender): use `prepare_authorization_removal`, até 100 empresas por chamada,
+ou peça à engenharia o interruptor global ou a revogação da credencial. (2) O interruptor global do serviço, que **não é ato da proprietária** (é da
 engenharia): desligado, a rotina recebe `correction_capability_disabled` e os outros
 caminhos de reinício seguem. (3) A revogação da credencial de serviço da rotina. Criar
 empresa nova durante uma rodada longa de reinícios pode receber ocupado ou tempo esgotado:
