@@ -53,7 +53,7 @@ def test_general_notice_keeps_the_2130_no_refresh_line_and_the_2120_one() -> Non
         ),
     )
     order = (
-        "**Exige ação da operadora (2.14.0):**",
+        "**Exige ação da operadora (2.15.0):**",
         "**Vale quando o Loki for publicado:**",
         "**Continua da 2.13.0:**",
         "**Continua da 2.12.0:**",

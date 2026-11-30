@@ -1,4 +1,46 @@
-# Atualizações MCP Loki — contrato 2.14.0
+# Atualizações MCP Loki — contrato 2.15.0
+
+## Candidata 0.4.41 / contrato, instruções e plugin 2.15.0 — 30/11/2026
+
+O contrato sobe de 2.14.0 para 2.15.0 porque o enum de capacidades do schema de
+`preparar_autorizacao` (e de `preparar_acesso_tecnico`) ganha `reiniciar_por_correcao`
+(ADR-045). Capacidade nova, **sem ferramenta nova**: a conta de quem concede precisa de
+**Refresh do conector e conversa nova**, além de atualizar o plugin; a rotina executa por
+`receive_case_data` com `loki.case-restart-correction/1` e não precisa. Instruções e plugin
+acompanham em 2.15.0; o provider sobe um patch (0.4.41). Mínimo 2.0.0 permanece. Wheel 0.4.40
+permanece imutável.
+
+Backend lido em `origin/main` do Project-loki (`72025010`, já publicado): ADR-045,
+`docs/HTTPS_Operational_Harness.md`, `services/correction_capability.py`,
+`services/operational_lifecycle.py` (`change_case`, ramo `capability_correction`),
+`connector/operations.py` (`authorize_lifecycle`), `connector/access.py` (`check_change`,
+`CORRECTION_CAPABILITY_PROCESSES`, `ACCOUNT_WRITE_LOCK`), `services/new_company_access.py`,
+`services/case_preparation.py` e os testes
+`test_reinicio_por_correcao_capacidade_masked.py` e `test_capacidade_reiniciar_correcao_masked.py`.
+
+**Domínio novo `reinicio_por_correcao`** (16 domínios). A rotina não lê `aprovacoes` (exige
+`decidir_chat`), e `folha_mensal` estava a 181 bytes do limite de 65536. O domínio, legível
+por `consultar` em admissão, rescisão, férias ou folha mensal, concentra o que é da rotina: o
+envelope novo e o roteiro do lote da 2.14.0, movido literalmente (as três cópias, quase
+idênticas, de `folha_mensal`, `admissao` e `rescisao` viraram uma seção com as diferenças por
+processo) e deixado nesses três domínios como ponteiro. Nenhuma regra foi retirada. O backend
+não muda no runtime (`instructions.py` itera `provider().domains()`); o teste dele
+`tests/unit/test_operational_guidance_release_masked.py` fixa o conjunto de domínios de uma
+conta com `consultar` em admissão e a versão `2.14.0`, e muda junto com o pin.
+
+- **Proprietária (`aprovacoes`).** O que libera, os quatro processos, exclusiva de automação,
+  só a proprietária acrescenta (`somente_proprietario_concede_reiniciar_por_correcao`), como
+  conceder (substituição, adição por delta de até 100 empresas e modelo `@empresas-novas`, cujo
+  preenchimento retroativo exige a proprietária), como revogar, o que continua humano, o que
+  não existe (trava por caso e correção; verificação do `CL-N`) e os freios.
+- **Rotina (`reinicio_por_correcao`).** Envelope, ordem, recibo, replay (exige o acesso atual)
+  e conduta por código de recusa: repetir depois, corrigir a chamada, parar e avisar a
+  proprietária, não é caso para o caminho e serviço desligado.
+
+Domínios: `reinicio_por_correcao` (novo), `aprovacoes`, `folha_mensal`, `admissao`,
+`rescisao` (ponteiros), `ferias` (ponteiro) e `geral` (aviso 2.15.0; o da 2.14.0 vira
+"Continua"). Plugin: WORKFLOWS (seção 2.15.0), CAPACIDADES_DP, operar-loki e
+registrar-problema-loki. Wheel preparado não comprova publicação, instalação ou uso.
 
 ## Candidata 0.4.40 / contrato, instruções e plugin 2.14.0 — 28/11/2026
 

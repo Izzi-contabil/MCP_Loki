@@ -7,8 +7,8 @@ from mcp_loki_updates import InstructionsProvider
 
 def test_new_contract_keeps_existing_clients_and_unknown_installations() -> None:
     provider = InstructionsProvider()
-    assert provider.metadata()["provider_version"] == "0.4.40"
-    assert provider.metadata()["mcp_contract_version"] == "2.14.0"
+    assert provider.metadata()["provider_version"] == "0.4.41"
+    assert provider.metadata()["mcp_contract_version"] == "2.15.0"
     for version in (
         "2.0.0",
         "2.3.0",
@@ -37,6 +37,7 @@ def test_new_contract_keeps_existing_clients_and_unknown_installations() -> None
         "2.12.0",
         "2.13.0",
         "2.14.0",
+        "2.15.0",
     ):
         assert provider.check_version(version, version)["compatible"] is True
     assert provider.check_version()["compatible"] is None

@@ -1590,8 +1590,8 @@ resposta servida mostrar o sinal.
 
 ## 2.14.0: reinício em lote por correção
 
-Texto completo em `aprovacoes` (proprietária) e em `folha_mensal`, `admissao` e
-`rescisao` (rotina) de `loki_obter_instrucoes`. **Não há ferramenta nova nem capacidade
+Texto completo em `aprovacoes` (proprietária) e em `reinicio_por_correcao` (rotina) de
+`loki_obter_instrucoes`. **Não há ferramenta nova nem capacidade
 nova.** O backend já está publicado. O schema de `preparar_autorizacao` ganhou a variante
 `restart_batch`: **Refresh do conector e conversa nova** só na conta de quem autoriza, além
 de atualizar o plugin; a rotina não precisa de Refresh (o envelope viaja em
@@ -1621,3 +1621,42 @@ de atualizar o plugin; a rotina não precisa de Refresh (o envelope viaja em
   `correction_restart_message_requires_code` (nomear o `CL-N`), e espera o dia seguinte nos
   limites diários; nos demais códigos, para e avisa a proprietária, sem laço. Não rode a
   rotina durante uma janela de publicação do executor anterior.
+
+## 2.15.0: reinício por correção como capacidade
+
+Texto completo em `aprovacoes` (proprietária) e em `reinicio_por_correcao` (rotina, domínio
+novo, que reúne o roteiro do lote da 2.14.0 e o envelope novo) de `loki_obter_instrucoes`.
+O backend já está publicado (ADR-045). **Capacidade nova `reiniciar_por_correcao`**: o enum de
+capacidades de `preparar_autorizacao` ganhou um valor, então **Refresh do conector e
+conversa nova** só na conta de quem concede, além de atualizar o plugin; a rotina não
+precisa de Refresh (o envelope viaja em `receive_case_data`).
+
+- **O que libera.** A rotina reinicia sozinha, caso a caso, de forma simples (payload
+  preservado), um caso em `aguardando_revisao`, citando o `CL-N`; sem lista, sem autorização
+  por lote e sem teto de volume. Tem efeito em admissão, rescisão, férias e folha mensal
+  (em outro processo é inerte) e é exclusiva de conta de automação.
+- **Quem concede.** **Só a proprietária acrescenta** a capacidade (`preparar_autorizacao`,
+  `prepare_authorization_addition` ou o modelo `@empresas-novas`; o preenchimento retroativo do
+  modelo exige a proprietária como autora). Qualquer administradora mantém, reduz, revoga e
+  suspende a rotina, e pode reativá-la (a capacidade volta a valer).
+- **Continua humano.** Aprovar, entregar e cancelar; o pacote refeito exige nova revisão e
+  novo aceite.
+- **Envelope (rotina).** `receive_case_data` com `loki.case-restart-correction/1`:
+  `case_id`, `expected_snapshot` (o `correction_snapshot` de `get_case`), `correction_code`
+  (`CL-N`), `correction_kind` (`loki` ou `harness`), `support_candidate_id` (só com `loki`),
+  `human_message` que nomeia o `CL-N` e `request_ref` (`sha256-` e 64 hex, novo a cada
+  reinício). O mesmo `request_ref` com o mesmo corpo devolve o recibo com `replayed: true`,
+  mas a repetição exige o acesso atual (depois de revogação ou suspensão é recusada; a
+  confirmação vem de `get_case`).
+- **Repetir depois.** `authorization_change_busy` (`BUSY`) e
+  `correction_restart_company_job_pending` (job de folha da empresa na fila): use o
+  `retry_after_seconds` devolvido. **Parar e avisar a proprietária:**
+  `correction_capability_not_granted`, `lifecycle_authorization_revoked`,
+  `correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded`.
+  **Corrigir a chamada:** `case_snapshot_changed`, `correction_capability_message_requires_code`,
+  `invalid_operational_request`, `correction_capability_request_ref_conflict`. Serviço
+  desligado: `correction_capability_disabled` (engenharia).
+- **Não existe.** Trava de um reinício por caso e correção (a mesma correção pode reiniciar o
+  mesmo caso mais de uma vez; o laço é do cliente) nem verificação do `CL-N` (declarado pela
+  rotina). A rotina nunca usa `restart_case` simples nem o caminho do insumo do cliente para
+  refazer um caso por correção. O reinício em lote da 2.14.0 segue para o uso pontual.

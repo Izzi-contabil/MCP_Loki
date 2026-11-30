@@ -14,7 +14,7 @@ from functools import total_ordering
 from pathlib import Path
 from typing import Any, cast
 
-PROVIDER_VERSION = "0.4.40"
+PROVIDER_VERSION = "0.4.41"
 SUPPORTED_CONTRACT_MAJOR = 2
 DOMAINS = (
     "geral",
@@ -32,6 +32,7 @@ DOMAINS = (
     "aviso_rescisao",
     "reajuste_salarial",
     "folha_mensal",
+    "reinicio_por_correcao",
 )
 # Process scopes follow the host enum, independently of instruction domains.
 PROCESS_TYPES = frozenset(

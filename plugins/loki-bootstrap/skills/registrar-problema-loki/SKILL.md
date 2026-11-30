@@ -550,3 +550,16 @@ inteira e autorize de novo os casos que ainda valem; caso com efeito
 (`restart_requires_effect_reconciliation`) ou simulação sai do reinício em lote. Autorização
 nova sem revogar a aberta é recusada com `case_already_authorized`. A conta que recebe
 `caso_inexistente_ou_nao_autorizado` ao executar não tem escopo no caso.
+Na 2.15.0 não são defeito, quando a resposta servida mostrar o sinal, as recusas do
+reinício por capacidade (`reiniciar_por_correcao`). Repetir depois: `authorization_change_busy`
+(`BUSY`, a proprietária está revogando ou suspendendo a rotina) e
+`correction_restart_company_job_pending` (job de folha da empresa na fila), com o
+`retry_after_seconds` devolvido. Corrigir a chamada: `case_snapshot_changed`,
+`correction_capability_message_requires_code`, `correction_capability_request_ref_conflict` e
+`invalid_operational_request` (formato do envelope). Parar e avisar a proprietária:
+`correction_capability_not_granted`, `lifecycle_authorization_revoked`,
+`correction_capability_grantor_not_owner` e `correction_capability_grant_origin_unrecorded`.
+Não é caso para o caminho: `correction_capability_requires_review_state`,
+`correction_capability_process_not_supported`, `restart_requires_effect_reconciliation`,
+`case_simulation_refused` e `retired_execution_context`. `correction_capability_disabled` é o
+interruptor do serviço (engenharia). Não há trava por caso e correção: o laço é do cliente.
