@@ -430,7 +430,7 @@ def test_review_fixes_conduct_refresh_brakes_and_audience() -> None:
         "`lifecycle_authorization_revoked` (o acesso da rotina caiu entre a checagem de fora"
         in text
     )
-    assert "é o que chega no caso comum da suspensão" in text
+    assert "o caso comum é a autenticação recusada (HTTP 401" in text
     assert_all(
         fix,
         (
@@ -465,9 +465,9 @@ def test_review_fixes_conduct_refresh_brakes_and_audience() -> None:
         (
             "na conta de quem administra a rotina por `preparar_autorizacao` (concede, mantém, "
             "reduz ou suspende uma rotina que tenha a capacidade",
-            "Conceder em folha mensal ou férias amplia o reinício automático, que antes valia "
-            "só no dia a dia de admissão e rescisão; é decisão da proprietária, por empresa e "
-            "processo",
+            "Conceder em folha mensal ou férias estende o reinício automático por correção "
+            "para além "
+            "de admissão e rescisão; é decisão da proprietária, por empresa e processo",
             "passa à frente dos reinícios novos (os que já estão em execução terminam)",
             "Em rotina com mais de 500 concessões, `preparar_autorizacao` recusa (inclusive "
             "para suspender): use `prepare_authorization_removal`, até 100 empresas por "
@@ -476,3 +476,12 @@ def test_review_fixes_conduct_refresh_brakes_and_audience() -> None:
         ),
     )
     assert "tem prioridade sobre os reinícios em andamento" not in owner_text
+
+
+def test_suspension_arrives_as_refused_authentication_and_the_plugin_agrees() -> None:
+    text = capacity()
+    assert "`invalid_client` ao pedir token novo" in text
+    assert "não peça token em laço" in text
+    assert "Numa corrida chegam os erros de ferramenta `credencial_expirada_ou_revogada`" in text
+    for path in (OPERATOR / "references/WORKFLOWS.md", PROBLEMS):
+        assert "HTTP 401" in flat(path.read_text(encoding="utf-8")), path.name

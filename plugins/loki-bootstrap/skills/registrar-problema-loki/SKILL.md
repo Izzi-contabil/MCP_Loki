@@ -558,7 +558,8 @@ reinício por capacidade (`reiniciar_por_correcao`). Repetir depois: `authorizat
 `correction_capability_message_requires_code`, `correction_capability_request_ref_conflict` e
 `invalid_operational_request` (formato do envelope). Parar e avisar a proprietária:
 `correction_capability_not_granted`, `lifecycle_authorization_revoked`,
-`correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded` e os
+`correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded` e a
+autenticação recusada depois de suspensão (HTTP 401, `invalid_client` ao pedir token) e os
 erros de ferramenta `acesso_aguardando_aprovacao_ou_revogado`, `credencial_expirada_ou_revogada` e
 `caso_inexistente_ou_nao_autorizado`.
 Não é caso para o caminho: `correction_capability_requires_review_state`,

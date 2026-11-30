@@ -284,8 +284,8 @@ preservado), um caso parado em `aguardando_revisao`, citando o código da corre�
 (`CL-N`). Não há autorização por lote, lista de casos nem teto de volume: a concessão **é**
 o ato humano, por empresa e processo, até ser revogada. Tem efeito em `admissao`,
 `rescisao`, `ferias` e `folha_mensal`; concedida em outro processo é inerte (a rotina recebe
-`correction_capability_process_not_supported`). Conceder em folha mensal ou férias amplia o
-reinício automático, que antes valia só no dia a dia de admissão e rescisão; é decisão da
+`correction_capability_process_not_supported`). Conceder em folha mensal ou férias estende o
+reinício automático por correção para além de admissão e rescisão; é decisão da
 proprietária, por empresa e processo. Exige também `consultar` e `operar_casos`
 no mesmo processo. É exclusiva de conta de automação: pessoa recebe
 `capacidade_exclusiva_de_automacao`, e `preparar_acesso_tecnico` não a concede

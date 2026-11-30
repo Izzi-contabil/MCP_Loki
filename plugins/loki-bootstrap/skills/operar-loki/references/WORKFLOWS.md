@@ -1653,7 +1653,8 @@ precisa de Refresh (o envelope viaja em `receive_case_data`).
   `retry_after_seconds` devolvido. **Parar e avisar a proprietária:**
   `correction_capability_not_granted`, `lifecycle_authorization_revoked`,
   `correction_capability_grantor_not_owner`, `correction_capability_grant_origin_unrecorded`,
-  `acesso_aguardando_aprovacao_ou_revogado`, `credencial_expirada_ou_revogada`,
+  autenticação recusada depois de suspensão (HTTP 401, `invalid_client` ao pedir token; não peça
+  token em laço), `acesso_aguardando_aprovacao_ou_revogado`, `credencial_expirada_ou_revogada`,
   `caso_inexistente_ou_nao_autorizado`.
   **Corrigir a chamada:** `case_snapshot_changed`, `correction_capability_message_requires_code`,
   `invalid_operational_request`, `correction_capability_request_ref_conflict`. Serviço

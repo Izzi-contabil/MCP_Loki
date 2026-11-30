@@ -36,7 +36,7 @@
     },
     "aprovacoes": {
       "metadata_sha256": "65992858927c2a1e7a78fdd2abe3c9ba8d30c68dc940c4847fa88c8c9825f7cd",
-      "content_sha256": "bdaa0ac970cdbb72fe9ec528ac5634bf0991e8f9a88aaac9d695db289c1d692c"
+      "content_sha256": "95506caa43e0979fea4d6fddb8a87de8c93f8b4deb95d60fd2ed9fdf23e8c888"
     },
     "alteracao_cadastral": {
       "metadata_sha256": "65a6624211e874286e0955977da86a9a9fbf287a36fe821ae9389ff351f76aee",
@@ -68,7 +68,7 @@
     },
     "reinicio_por_correcao": {
       "metadata_sha256": "1d4368b0bf3cac18a3d9d7bdba0a4d0e61365901a0a11a61a44a139b2d832bdf",
-      "content_sha256": "7978d7962a8bc2eb17fc6cfed61c94bf2a4849e47fca029a6d7889a0f0497d91"
+      "content_sha256": "7ee6aed27e9598dd68cc45e01eb12108c11151346b2afc9acddb13df0fdf30fc"
     }
   },
   "changes": {
