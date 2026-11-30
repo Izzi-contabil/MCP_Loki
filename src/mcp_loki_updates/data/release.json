@@ -8,7 +8,7 @@
   "domains": {
     "geral": {
       "metadata_sha256": "49e5bf2ec5faf9ff2f9b484e36de3ec2ced9b47f0256f9637223ffb1f231846b",
-      "content_sha256": "096c51057c4a359fcb85fd3384b3d863d5c8d72898380c4a89c8ca0274b66665"
+      "content_sha256": "799b9ff36f1edb47c0b53d3081f62f23381da3f7053c985c562f55f400c6cf47"
     },
     "admissao": {
       "metadata_sha256": "8dc762b29167f819200d231cab224085e52a51755b872cfca5c514726c83003c",
@@ -36,7 +36,7 @@
     },
     "aprovacoes": {
       "metadata_sha256": "65992858927c2a1e7a78fdd2abe3c9ba8d30c68dc940c4847fa88c8c9825f7cd",
-      "content_sha256": "b9245fb785c6d708bd77a65769409839bb1a87774d5a7090931bb820630f2aa9"
+      "content_sha256": "b531eeeba9d9b3ea41719338b5dd5b46f0bb5c95a5a377b3f1853d3ac569ed34"
     },
     "alteracao_cadastral": {
       "metadata_sha256": "65a6624211e874286e0955977da86a9a9fbf287a36fe821ae9389ff351f76aee",
@@ -68,7 +68,7 @@
     },
     "reinicio_por_correcao": {
       "metadata_sha256": "1d4368b0bf3cac18a3d9d7bdba0a4d0e61365901a0a11a61a44a139b2d832bdf",
-      "content_sha256": "210d77d30bb72445336baecd968233285f8508e2d99ea7dfa17f86bb6863b5ab"
+      "content_sha256": "8c49bf9eed9ee92b4b7005f861e3742380cfaeb4dc66c758471bb8512b8bf0aa"
     }
   },
   "changes": {

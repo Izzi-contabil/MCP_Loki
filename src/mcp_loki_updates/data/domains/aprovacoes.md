@@ -314,9 +314,9 @@ confirmação humana antes de aplicar):
 ["reiniciar_por_correcao"]` (omitir `processes` vale para todos os processos da empresa),
 ou `preparar_autorizacao` sem a capacidade, ou suspender a rotina; vale a qualquer
 administradora. A concessão vale enquanto quem a concedeu for proprietária ativa: se deixar
-de ser, a rotina recebe `correction_capability_grantor_not_owner` e para até a capacidade
-ser retirada e concedida de novo por proprietária ativa (a origem é a última mudança que a
-introduziu). Sem origem registrada, `correction_capability_grant_origin_unrecorded`.
+de ser, a rotina recebe `correction_capability_grantor_not_owner` e para até ela voltar a ser
+proprietária ativa (o servidor a relê a cada reinício). Sem origem registrada,
+`correction_capability_grant_origin_unrecorded`.
 
 **Continua humano.** Aprovar, entregar e cancelar. O reinício preserva os dados do caso e o
 pacote refeito exige nova revisão e novo aceite humanos; o dano máximo de um reinício

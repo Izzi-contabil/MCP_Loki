@@ -47,7 +47,7 @@ def test_general_notice_keeps_the_2140_refresh_as_continues_after_the_2150_notic
     assert_all(
         notice,
         (
-            "**Continua da 2.14.0:** o reinício em lote (variante `restart_batch` de "
+            "**Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` de "
             "`preparar_autorizacao`; Refresh só de quem autoriza) segue válido",
             "seu roteiro da rotina mudou para `reinicio_por_correcao`",
             "**Continua da 2.13.0:**",

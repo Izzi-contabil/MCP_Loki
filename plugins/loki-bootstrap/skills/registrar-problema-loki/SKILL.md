@@ -552,7 +552,7 @@ nova sem revogar a aberta é recusada com `case_already_authorized`. A conta que
 `caso_inexistente_ou_nao_autorizado` ao executar não tem escopo no caso.
 Na 2.15.0 não são defeito, quando a resposta servida mostrar o sinal, as recusas do
 reinício por capacidade (`reiniciar_por_correcao`). Repetir depois: `authorization_change_busy`
-(`BUSY`, a proprietária está revogando ou suspendendo a rotina) e
+(`BUSY`, há mudança de acesso da rotina na fila, por exemplo revogação ou suspensão) e
 `correction_restart_company_job_pending` (job de folha da empresa na fila), com o
 `retry_after_seconds` devolvido. Corrigir a chamada: `case_snapshot_changed`,
 `correction_capability_message_requires_code`, `correction_capability_request_ref_conflict` e

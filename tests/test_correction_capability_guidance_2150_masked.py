@@ -79,6 +79,8 @@ def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
         entries = release["changes"][category]
         assert len(entries) == 2 and "docs/MCP_UPDATES.md" in entries[0], category
         assert entries[1].startswith(prefix), category
+    assert "já publicado" in release["changes"]["backend"][1]
+    assert "ainda fora de" not in json.dumps(release["changes"])
     assert "reiniciar_por_correcao" in release["changes"]["backend"][1]
     assert "preparar_autorizacao" in release["changes"]["backend"][1]
     assert set(release["domains"]) == set(provider.domains())
@@ -93,6 +95,7 @@ def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
     assert updates.startswith("# Atualizações MCP Loki — contrato 2.15.0")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert readme.startswith("# MCP Loki — contrato operacional 2.15.0")
+    assert "ainda fora de" not in readme and "ainda fora de" not in updates
 
 
 def test_general_notice_leads_with_the_2150_refresh_only_for_who_grants() -> None:
@@ -108,6 +111,9 @@ def test_general_notice_leads_with_the_2150_refresh_only_for_who_grants() -> Non
             "o enum de capacidades ganhou um valor",
             "a rotina não precisa",
             "O domínio novo `reinicio_por_correcao` é da rotina",
+            "**Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` "
+            "de `preparar_autorizacao`; Refresh só de quem autoriza) segue válido",
+            "seu roteiro da rotina mudou para `reinicio_por_correcao`",
             "o backend da capacidade já está publicado",
         ),
     )
@@ -151,6 +157,7 @@ def test_owner_side_who_grants_where_it_acts_and_how_to_grant_and_revoke() -> No
             '`prepare_authorization_removal` com `capabilities: ["reiniciar_por_correcao"]`',
             "vale a qualquer administradora",
             "`correction_capability_grantor_not_owner`",
+            "para até ela voltar a ser proprietária ativa",
             "`correction_capability_grant_origin_unrecorded`",
         ),
     )
@@ -244,6 +251,7 @@ def test_routine_refusals_are_classified_by_conduct() -> None:
         later,
         (
             '`authorization_change_busy` (`status: "BUSY"`, `retry_after_seconds`)',
+            "mudança de acesso da rotina na fila (por exemplo, revogação ou suspensão)",
             "repita a mesma chamada depois do intervalo devolvido",
             "`correction_restart_company_job_pending`",
             "`retryable: true`",
@@ -273,6 +281,7 @@ def test_routine_refusals_are_classified_by_conduct() -> None:
             "`correction_capability_not_granted`",
             "`lifecycle_authorization_revoked`",
             "`correction_capability_grantor_not_owner`",
+            "vale de novo quando ela voltar a ser",
             "`correction_capability_grant_origin_unrecorded`",
             "`correction_capability_requires_routine`",
             "Não insista",

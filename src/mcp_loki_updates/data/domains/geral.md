@@ -13,7 +13,7 @@ O domínio novo `reinicio_por_correcao` é da rotina.
 
 **Vale quando o Loki for publicado:** nada pendente; o backend da capacidade já está publicado.
 
-**Continua da 2.14.0:** o reinício em lote (variante `restart_batch` de `preparar_autorizacao`;
+**Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` de `preparar_autorizacao`;
 Refresh só de quem autoriza) segue válido; seu roteiro da rotina mudou para `reinicio_por_correcao`.
 
 **Continua da 2.13.0:** sem ferramenta nova nem Refresh do conector; a categoria eSocial

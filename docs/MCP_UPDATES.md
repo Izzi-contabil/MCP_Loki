@@ -23,7 +23,10 @@ Backend lido em `origin/main` do Project-loki (`72025010`, já publicado): ADR-0
 por `consultar` em admissão, rescisão, férias ou folha mensal, concentra o que é da rotina: o
 envelope novo e o roteiro do lote da 2.14.0, movido literalmente (as três cópias, quase
 idênticas, de `folha_mensal`, `admissao` e `rescisao` viraram uma seção com as diferenças por
-processo) e deixado nesses três domínios como ponteiro. Nenhuma regra foi retirada. O backend
+processo) e deixado nesses três domínios como ponteiro. Nenhuma regra foi retirada; na fusão a
+folha ganhou "sem `replace_process_inputs`", "`false` em `structured-v1`" e os limites diários
+por extenso, que só admissão e rescisão traziam, e o `restart_case` simples "nunca" que só a folha
+trazia passou a valer para os três. O backend
 não muda no runtime (`instructions.py` itera `provider().domains()`); o teste dele
 `tests/unit/test_operational_guidance_release_masked.py` fixa o conjunto de domínios de uma
 conta com `consultar` em admissão e a versão `2.14.0`, e muda junto com o pin.
