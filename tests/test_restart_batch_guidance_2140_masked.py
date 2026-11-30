@@ -1,10 +1,6 @@
 """Entrega das orientações da 2.14.0 (reinício autorizado em lote por correção, ADR-041)."""
 
-import hashlib
-import json
 from pathlib import Path
-
-from mcp_loki_updates import InstructionsProvider
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/loki-bootstrap"
@@ -14,6 +10,14 @@ DOMAINS = ROOT / "src/mcp_loki_updates/data/domains"
 RELEASE = ROOT / "src/mcp_loki_updates/data/release.json"
 LIMIT = 65536
 ROUTINE_TITLE = "## Reinício em lote autorizado por correção (rotina, 2.14.0)"
+# 2.15.0: o roteiro da rotina saiu de folha_mensal, admissao e rescisao (folha_mensal estava a 181
+# bytes do limite) e mora, uma vez, no domínio da rotina; os três ficam com um ponteiro.
+ROUTINE_DOMAIN = "reinicio_por_correcao"
+POINTER = (
+    "## Reinício por correção (rotina) Reinício de caso em revisão por causa de uma correção "
+    "(`CL-N`), pela capacidade da 2.15.0 ou pelo lote da 2.14.0: roteiro completo no domínio "
+    "`reinicio_por_correcao`."
+)
 
 
 def flat(value: str) -> str:
@@ -29,25 +33,23 @@ def assert_all(body: str, markers: tuple[str, ...]) -> None:
         assert flat(marker) in body, marker
 
 
-def routine_section(domain: str) -> str:
+def routine_section(domain: str = ROUTINE_DOMAIN) -> str:
     guide = read(domain)
     return guide[guide.index(flat(ROUTINE_TITLE)) :]
 
 
-def test_general_notice_leads_with_the_2140_refresh_only_for_the_owner() -> None:
+def test_general_notice_keeps_the_2140_refresh_as_continues_after_the_2150_notice() -> None:
     guide = (DOMAINS / "geral.md").read_text(encoding="utf-8")
-    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.14.0)")
+    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.0)")
+    assert "## O que mudou nesta versão (2.14.0)" not in guide
     assert "## O que mudou nesta versão (2.13.0)" not in guide
     notice = flat(guide[: guide.index("## Reaproveitar respostas e causas persistidas")])
     assert_all(
         notice,
         (
-            "**Exige ação da operadora (2.14.0):** atualizar o plugin instalado",
-            "só para quem autoriza reinício em lote",
-            "**Refresh do conector e conversa nova**",
-            "variante `restart_batch` de `preparar_autorizacao`",
-            "a rotina não precisa",
-            "o reinício em lote já está publicado",
+            "**Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` de "
+            "`preparar_autorizacao`; Refresh só de quem autoriza) segue válido",
+            "seu roteiro da rotina mudou para `reinicio_por_correcao`",
             "**Continua da 2.13.0:**",
             "sem ferramenta nova nem Refresh do conector",
             "a categoria eSocial (seções 2.13.0) já está publicada",
@@ -57,8 +59,9 @@ def test_general_notice_leads_with_the_2140_refresh_only_for_the_owner() -> None
     # O reinício em lote já está publicado: o aviso não o condiciona à publicação futura.
     assert "reinício em lote (seções 2.14.0) quando" not in notice
     order = (
-        "**Exige ação da operadora (2.14.0):**",
+        "**Exige ação da operadora (2.15.0):**",
         "**Vale quando o Loki for publicado:**",
+        "**Continua da 2.14.0:**",
         "**Continua da 2.13.0:**",
         "**Continua da 2.12.0:**",
     )
@@ -244,18 +247,18 @@ def test_safe_order_and_the_operations_that_invalidate_the_authorization() -> No
             "`generate_documents`",
         ),
     )
-    for domain in ("folha_mensal", "admissao", "rescisao"):
-        assert_all(
-            routine_section(domain),
-            (
-                "Entre a autorização e a execução, `prepare_case_review` pela primeira vez, "
-                "`record_package_checks` e decisão registrada no caso gravam evento e invalidam o "
-                "item",
-                "a execução devolve `case_snapshot_changed`; pare e avise a proprietária, sem "
-                "mandar o snapshot atual (dá `correction_restart_snapshot_mismatch`)",
-                "Ler caso, dossiê e documentos não invalida",
-            ),
-        )
+    # Uma vez, no domínio da rotina (era repetido em folha_mensal, admissao e rescisao).
+    assert_all(
+        routine_section(),
+        (
+            "Entre a autorização e a execução, `prepare_case_review` pela primeira vez, "
+            "`record_package_checks` e decisão registrada no caso gravam evento e invalidam o "
+            "item",
+            "a execução devolve `case_snapshot_changed`; pare e avise a proprietária, sem "
+            "mandar o snapshot atual (dá `correction_restart_snapshot_mismatch`)",
+            "Ler caso, dossiê e documentos não invalida",
+        ),
+    )
 
 
 def test_audit_limits_and_the_publication_window_come_from_the_adr() -> None:
@@ -277,29 +280,36 @@ def test_audit_limits_and_the_publication_window_come_from_the_adr() -> None:
 
 
 def test_routine_scripts_are_self_sufficient_and_do_not_depend_on_approvals() -> None:
+    # 2.15.0: o roteiro único mora em `reinicio_por_correcao`; cada processo guarda só o ponteiro.
     for domain in ("folha_mensal", "admissao", "rescisao"):
-        section = routine_section(domain)
-        assert_all(
-            section,
-            (
-                "`authorization_id` (`rst-` e 32 hex)",
-                '"loki.case-restart-authorized/1"',
-                "`human_message` que nomeia o `CL-N`",
-                "requires_case_data",
-                "`correction_restart_snapshot_mismatch`",
-                "`correction_restart_message_requires_code`",
-                "`authorization_change_busy`",
-                "`case_snapshot_changed`",
-                "`restart_requires_effect_reconciliation`",
-                "`case_simulation_refused`",
-                "`caso_inexistente_ou_nao_autorizado`",
-                "pare e avise a proprietária",
-            ),
-        )
-        # A rotina não lê `aprovacoes` (exige `decidir_chat`): o texto dela não a manda ler.
-        assert "códigos em `aprovacoes`" not in section
+        guide = read(domain)
+        assert flat(POINTER) in guide, domain
+        assert flat(ROUTINE_TITLE) not in guide, domain
+        assert "`authorization_id` (`rst-` e 32 hex)" not in guide, domain
+        assert "loki.case-restart-authorized/1" not in guide, domain
+    section = routine_section()
     assert_all(
-        routine_section("folha_mensal"),
+        section,
+        (
+            "`authorization_id` (`rst-` e 32 hex)",
+            '"loki.case-restart-authorized/1"',
+            "`human_message` que nomeia o `CL-N`",
+            "requires_case_data",
+            "`correction_restart_snapshot_mismatch`",
+            "`correction_restart_message_requires_code`",
+            "`authorization_change_busy`",
+            "`case_snapshot_changed`",
+            "`restart_requires_effect_reconciliation`",
+            "`case_simulation_refused`",
+            "`caso_inexistente_ou_nao_autorizado`",
+            "pare e avise a proprietária",
+        ),
+    )
+    # A rotina não lê `aprovacoes` (exige `decidir_chat`): o texto dela não a manda ler.
+    assert "códigos em `aprovacoes`" not in section
+    # Folha mensal: enfileira em vez de rodar o fluxo preparado, e a regra do reinício simples.
+    assert_all(
+        section,
         (
             "`enqueue_case_workflow`",
             "`atualizar_por_insumo_do_cliente` nem é exigida nem basta",
@@ -307,39 +317,38 @@ def test_routine_scripts_are_self_sufficient_and_do_not_depend_on_approvals() ->
             "Não rode a rotina de correção durante uma janela de publicação",
             "`lifecycle_authorization_revoked`",
             "`expected_snapshot` igual ao repassado",
+            "em `folha_mensal`, `enqueue_case_workflow` com os snapshots novos",
         ),
     )
-    for domain in ("folha_mensal", "admissao", "rescisao"):
-        section = routine_section(domain)
-        # `replayed: true` é item já reiniciado: não há segundo reinício; a rotina avisa.
-        assert_all(
-            section,
-            (
-                "`replayed: true`: releia `get_case`; em `em_preparacao`, o reinício",
-                "se o caso já voltou à revisão, não há segundo reinício: pare e avise a "
-                "proprietária (autorização nova; o item consumido não bloqueia)",
-                "deixar o caso fora (o item fica aberto até vencer)",
-            ),
-        )
-        assert "tirar o caso do lote" not in section
-    for domain in ("admissao", "rescisao"):
-        section = routine_section(domain)
-        assert_all(
-            section,
-            (
-                "`run_prepared_case_workflow`",
-                "sem `replace_process_inputs`",
-                "Não rode a rotina de correção durante uma janela de publicação",
-                "`correction_restart_authorization_daily_limit`",
-                "`correction_restart_account_daily_limit`",
-                "`lifecycle_authorization_revoked`",
-            ),
-        )
+    # `replayed: true` é item já reiniciado: não há segundo reinício; a rotina avisa.
+    assert_all(
+        section,
+        (
+            "`replayed: true`: releia `get_case`; em `em_preparacao`, o reinício",
+            "se o caso já voltou à revisão, não há segundo reinício: pare e avise a "
+            "proprietária (autorização nova; o item consumido não bloqueia)",
+            "deixar o caso fora (o item fica aberto até vencer)",
+        ),
+    )
+    assert "tirar o caso do lote" not in section
+    # Admissão e rescisão: fluxo preparado, payload preservado e limites diários.
+    assert_all(
+        section,
+        (
+            "`run_prepared_case_workflow`",
+            "sem `replace_process_inputs`",
+            "`correction_restart_authorization_daily_limit`",
+            "`correction_restart_account_daily_limit`",
+        ),
+    )
     payroll = read("folha_mensal")
     assert "também é um caso por chamada" in payroll
     assert "só a proprietária abre a exceção" not in payroll
     assert "**Nunca** por causa de uma correção (`CL-N`)" in payroll
     assert "(#410, mesclada)" in payroll
+    # O texto da folha aponta os dois caminhos (2.15.0) em vez de só o lote.
+    assert "valem só os reinícios por correção" in payroll
+    assert "`reiniciar_por_correcao`, 2.15.0, ou o lote, 2.14.0" in payroll
 
 
 def test_category_sections_of_2130_stay_untouched_by_the_restart_text() -> None:
@@ -399,38 +408,3 @@ def test_plugin_mirrors_the_release() -> None:
     assert "peça nova autorização à proprietária" not in problems
     assert "revogue a autorização inteira" in problems
     assert "esperar o dia seguinte" in problems
-
-
-def test_release_versions_hashes_and_current_history() -> None:
-    metadata = InstructionsProvider().metadata()
-    assert metadata["provider_version"] == "0.4.40"
-    assert metadata["instructions_version"] == "2.14.0"
-    assert metadata["mcp_contract_version"] == "2.14.0"
-    assert metadata["recommended_plugin_version"] == "2.14.0"
-    assert metadata["minimum_plugin_version"] == "2.0.0"
-    manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-    assert manifest["version"] == "2.14.0"
-    release = json.loads(RELEASE.read_text(encoding="utf-8"))
-    assert release["updated_at"] == "2026-11-28"
-    for category, prefix in (
-        ("backend", "Contrato2.14.0"),
-        ("instructions", "Instruções2.14.0"),
-        ("plugin", "Plugin2.14.0"),
-    ):
-        entries = release["changes"][category]
-        assert len(entries) == 2 and "docs/MCP_UPDATES.md" in entries[0], category
-        assert entries[1].startswith(prefix), category
-    backend = release["changes"]["backend"][1]
-    assert "já publicado" in backend and "restart_batch" in backend
-    assert "só em preparar_autorizacao" in backend
-    assert "ainda fora de" not in json.dumps(release["changes"])
-    for name, hashes in release["domains"].items():
-        for suffix, key in (("md", "content_sha256"), ("json", "metadata_sha256")):
-            content = (DOMAINS / f"{name}.{suffix}").read_bytes()
-            assert hashlib.sha256(content).hexdigest() == hashes[key], (name, suffix)
-        assert len((DOMAINS / f"{name}.md").read_bytes()) <= LIMIT, name
-    updates = (ROOT / "docs/MCP_UPDATES.md").read_text(encoding="utf-8")
-    assert updates.startswith("# Atualizações MCP Loki — contrato 2.14.0")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert readme.startswith("# MCP Loki — contrato operacional 2.14.0")
-    assert "ainda fora de" not in readme and "ainda fora de" not in updates

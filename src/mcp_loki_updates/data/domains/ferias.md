@@ -491,6 +491,8 @@ pessoa.
 3. `receive_case_data` com a seção `dados_ferias` completa e siga o fluxo
    normal; o pacote novo exige nova revisão e novo aceite humanos.
 
+Por causa de uma correção (`CL-N`) não use este caminho: veja o domínio `reinicio_por_correcao`.
+
 **O que não pode mudar no reinício.** As identidades do período
 (`aquisitivo_inicio`, `aquisitivo_fim`, `inicio` e `fim`) são imutáveis: o
 `receive_case_data` que as altere recusa com `preparation_identity_changed`

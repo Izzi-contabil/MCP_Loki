@@ -233,8 +233,8 @@ para isso.
   com `human_message`) e o enqueue com os snapshots novos, **só para trocar o
   motor**; sem a capacidade, ela para e avisa a Ana.
   **Nunca** por causa de uma correção (`CL-N`): o motivo gravado seria falso e
-  sem a trilha da correção; para isso vale só o reinício autorizado em lote
-  (seção da 2.14.0). O aceite continua humano e a capacidade não abre
+  sem a trilha da correção; para isso valem só os reinícios por correção
+  (domínio `reinicio_por_correcao`: a capacidade `reiniciar_por_correcao`, 2.15.0, ou o lote, 2.14.0). O aceite continua humano e a capacidade não abre
   cancelamento nem `preparation` na folha. `restart_case` não está no
   `execute_operational_batch`: uma chamada por caso e um enqueue por empresa; o
   reinício autorizado por correção (a proprietária abre) também é um caso por chamada. O enqueue em revisão recusa na hora, sem
@@ -960,33 +960,7 @@ Fontes `kind=document` conservam o significado de documento já arquivado no Lok
 
 `field_sources` é opcional. Informação informal ou implícita autorizada pode ser enviada em `data` sem anexo, manifesto ou hash por campo. O Loki registra automaticamente ator, data/hora, request e origem declarada. Preserve a distinção entre informado, inferido e confirmado; inferência contextual deve conservar sua justificativa quando disponível, sem virar documento lido ou confirmação independente. `kind=inference` e `kind=context` podem descrever inferência ou contexto sem hash e sem `foundation` obrigatório; preserve a justificativa quando disponível. Proveniência detalhada e EXTSRC são recursos opcionais: EXTSRC é opcional e não é pré-requisito universal. Não bloqueie cálculo ou registro inteiro pela ausência de fonte formal. Exija comprovante ou fundamento somente quando a operação específica o requerer e mantenha a pendência limitada ao resultado dependente.
 
-## Reinício em lote autorizado por correção (rotina, 2.14.0)
+## Reinício por correção (rotina)
 
-Vale quando a proprietária repassar `authorization_id` (`rst-` e 32 hex) e o
-`expected_snapshot` de cada caso, após uma correção `CL-N`. A rotina (`consultar` e
-`operar_casos` em `folha_mensal`; `atualizar_por_insumo_do_cliente` nem é exigida nem
-basta, e `restart_case` simples **nunca** refaz o caso por correção: o motivo gravado
-seria falso) reinicia **uma vez cada caso listado**, em `aguardando_revisao`, com o
-payload preservado: `receive_case_data(case_id, request={schema_version:
-"loki.case-restart-authorized/1", authorization_id, case_id, expected_snapshot,
-human_message})`, com `case_id` igual ao argumento, `expected_snapshot` igual ao repassado
-e `human_message` que nomeia o `CL-N`. O recibo traz `requires_case_data`: `true` em caso
-legado (reenvie os dados pelo `receive_case_data` comum). Depois,
-`enqueue_case_workflow` com os snapshots novos; o pacote novo exige nova revisão e novo
-aceite humanos. Repetir o pedido devolve o recibo com `replayed: true`: releia `get_case`; em
-`em_preparacao`, o reinício valeu e siga com os dados e o cálculo; se o caso já voltou à
-revisão, não há segundo reinício: pare e avise a proprietária (autorização nova; o item
-consumido não bloqueia). Entre a autorização e a execução, `prepare_case_review` pela primeira vez, `record_package_checks` e decisão registrada no caso gravam evento e invalidam o item: a execução devolve `case_snapshot_changed`; pare e avise a proprietária, sem mandar o snapshot atual (dá `correction_restart_snapshot_mismatch`). Ler caso, dossiê e documentos não invalida. Não rode a rotina de correção durante uma janela de
-publicação do executor anterior: o reinício muda o censo de eventos e a publicação recusa.
-
-**Recusa** (`BLOCKED` com `code`; nada é consumido e o item segue aberto; sem laço).
-Corrija sozinha só `correction_restart_snapshot_mismatch` (reenvie o snapshot do recibo da
-concessão, não o atual do caso; se vier `replayed: true`, é o caso acima) e
-`correction_restart_message_requires_code` (nomeie o `CL-N`); nos limites diários
-(`correction_restart_*_daily_limit`), espere o dia seguinte; `BUSY`
-(`authorization_change_busy`): repita a mesma chamada. Em qualquer outro `code`
-(`correction_restart_*`, `case_snapshot_changed`, `restart_requires_effect_reconciliation`,
-`case_simulation_refused`, `lifecycle_authorization_revoked`) ou no erro
-`caso_inexistente_ou_nao_autorizado`, pare e avise a proprietária pela Caixa com o código:
-a autorização aberta bloqueia uma nova do mesmo caso, e ela decide entre revogar e
-autorizar de novo ou deixar o caso fora (o item fica aberto até vencer).
+Reinício de caso em revisão por causa de uma correção (`CL-N`), pela capacidade da 2.15.0 ou pelo
+lote da 2.14.0: roteiro completo no domínio `reinicio_por_correcao`.

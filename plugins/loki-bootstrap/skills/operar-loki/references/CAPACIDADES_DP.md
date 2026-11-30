@@ -355,6 +355,14 @@ admissão, rescisão e folha mensal): não é capacidade do grant, só `consulta
 `operar_casos`. Roteiro em “2.14.0: reinício em lote por correção” de
 [WORKFLOWS.md](WORKFLOWS.md).
 
+A rotina pode receber `reiniciar_por_correcao` (2.15.0), por empresa e processo: reinicia
+sozinha, caso a caso, de forma simples, um caso em `aguardando_revisao` citando o `CL-N`,
+sem lista nem teto de volume. Tem efeito em admissão, rescisão, férias e folha mensal (em
+outro processo é inerte), é exclusiva de conta de automação e só a proprietária a acrescenta
+(qualquer administradora mantém, reduz, revoga e suspende). Exige `consultar` e
+`operar_casos`. Roteiro em “2.15.0: reinício por correção como capacidade” de
+[WORKFLOWS.md](WORKFLOWS.md).
+
 Na mesma versão, sem Refresh próprio: 13º com a regra legal
 `transcricao_cadastral_sem_efeito_no_13` (`scope` `identificacao_cadastral` ou
 `alteracao_cargo_cbo`) e folha com `formula.divisor_sob_calendario` e `fator` 1

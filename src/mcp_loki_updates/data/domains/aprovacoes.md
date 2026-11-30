@@ -214,7 +214,7 @@ vale com a rotina suspensa; `account_id` tem de ser a rotina da própria autoriz
 autorização inteira e depois autoriza de novo só os casos que ainda valem. Autorização
 revogada ou vencida, e item já consumido, não bloqueiam a concessão nova.
 
-**Execução pela rotina** (roteiro em `folha_mensal`, `admissao` e `rescisao`).
+**Execução pela rotina** (roteiro no domínio `reinicio_por_correcao`).
 `receive_case_data(case_id, request={schema_version: "loki.case-restart-authorized/1",
 authorization_id, case_id, expected_snapshot, human_message})`, com a `human_message`
 nomeando o `CL-N` da autorização. Toda recusa chega como resposta `BLOCKED` com `code`,
@@ -268,3 +268,86 @@ vencido que ninguém reautoriza fica aberto, recusado por `expires_at`. Aprovaç
 entrega e cancelamento continuam humanos, e o pacote refeito exige nova revisão e novo
 aceite. **Não rode a rotina de correção durante uma janela de publicação do executor
 anterior**: o reinício muda o censo de eventos e a publicação recusa (falha fechada).
+
+## Capacidade `reiniciar_por_correcao` (2.15.0, ADR-045)
+
+O backend já está publicado. A capacidade vale quando o schema servido de
+`preparar_autorizacao` listar `reiniciar_por_correcao` (o enum de capacidades ganhou um
+valor): **Refresh do conector e conversa nova** na conta de quem administra a rotina por
+`preparar_autorizacao` (concede, mantém, reduz ou suspende uma rotina que tenha a capacidade:
+ele substitui a lista inteira e reenvia o valor); a rotina não
+precisa (o envelope viaja em `receive_case_data`). O roteiro da rotina está no domínio
+`reinicio_por_correcao`, que ela lê (esta página, não: exige `decidir_chat`).
+
+**O que libera.** A rotina reinicia **sozinha, caso a caso**, de forma simples (payload
+preservado), um caso parado em `aguardando_revisao`, citando o código da correção
+(`CL-N`). Não há autorização por lote, lista de casos nem teto de volume: a concessão **é**
+o ato humano, por empresa e processo, até ser revogada. Tem efeito em `admissao`,
+`rescisao`, `ferias` e `folha_mensal`; concedida em outro processo é inerte (a rotina recebe
+`correction_capability_process_not_supported`). Conceder em folha mensal ou férias estende o
+reinício automático por correção para além de admissão e rescisão; é decisão da
+proprietária, por empresa e processo. Exige também `consultar` e `operar_casos`
+no mesmo processo. É exclusiva de conta de automação: pessoa recebe
+`capacidade_exclusiva_de_automacao`, e `preparar_acesso_tecnico` não a concede
+(`capacidade_concedida_so_por_autorizacao`).
+
+**Quem concede e quem retira.** **Só a proprietária** (conta de pessoa, papel `owner`,
+ativa) **acrescenta** uma combinação empresa x processo x `reiniciar_por_correcao` que a
+conta ainda não tem: outra administradora recebe o erro
+`somente_proprietario_concede_reiniciar_por_correcao`, na prévia e de novo no
+`aplicar_autorizacao` (reconferido com o papel e as concessões do instante). Qualquer
+administradora mantém, reduz e revoga (inclusive em parte das empresas), suspende a rotina
+e pode **reativar** uma rotina suspensa, o que faz a capacidade voltar a valer.
+
+**Como conceder** (mesmo mecanismo das outras capacidades; mostre a prévia e espere a
+confirmação humana antes de aplicar):
+
+- `preparar_autorizacao`, que **substitui** a lista inteira (até 500 concessões): inclua
+  `reiniciar_por_correcao` nas capacidades da empresa e do processo, com `consultar` e
+  `operar_casos`;
+- `prepare_authorization_addition` (seção 2.11.0), por delta: acrescenta a capacidade à
+  empresa que a rotina já tem, **até 100 empresas por chamada**; a prévia mostra
+  `added_grants` e `extended_companies`;
+- modelo `@empresas-novas`: pôr a capacidade no modelo também é acrescentar (só a
+  proprietária); a empresa nova a recebe sozinha, com o concedente registrado igual a quem
+  gravou o modelo. Espalhá-la para as empresas que já existem é o preenchimento retroativo
+  do modelo, feito pela engenharia, que **exige a proprietária como autora**: com outra
+  autora a execução inteira é recusada, sem pular nada em silêncio.
+
+**Como revogar.** `prepare_authorization_removal` com `capabilities:
+["reiniciar_por_correcao"]` (omitir `processes` vale para todos os processos da empresa),
+ou `preparar_autorizacao` sem a capacidade, ou suspender a rotina; vale a qualquer
+administradora. A concessão vale enquanto quem a concedeu for proprietária ativa: se deixar
+de ser, a rotina recebe `correction_capability_grantor_not_owner` e para até ela voltar a ser
+proprietária ativa (o servidor a relê a cada reinício) ou até uma proprietária ativa revogar e
+conceder de novo a capacidade (a origem é a última mudança que a introduziu). Sem origem registrada,
+`correction_capability_grant_origin_unrecorded`.
+
+**Continua humano.** Aprovar, entregar e cancelar. O reinício preserva os dados do caso e o
+pacote refeito exige nova revisão e novo aceite humanos; o dano máximo de um reinício
+indevido é retrabalho de revisão.
+
+**O que não existe, por decisão do dono do produto.** (1) Trava de um reinício por caso e
+correção: a mesma correção pode reiniciar o mesmo caso mais de uma vez; evitar o laço
+reinicia, recalcula, revisa, reinicia é do cliente da API, e o servidor não o conta nem o
+limita. (2) Verificação do código da correção: ele é declarado pela rotina e a trilha
+registra o que foi declarado; quem responde por ele é quem concedeu a capacidade.
+
+**Os freios.** (1) Revogar ou suspender a rotina: passa à frente dos reinícios novos (os
+que já estão em execução terminam), e os novos recebem `authorization_change_busy` (repetível)
+enquanto a mudança espera. Em rotina com mais de 500 concessões, `preparar_autorizacao` recusa
+(inclusive para suspender): use `prepare_authorization_removal`, até 100 empresas por chamada,
+ou peça à engenharia o interruptor global ou a revogação da credencial. (2) O interruptor global do serviço, que **não é ato da proprietária** (é da
+engenharia): desligado, a rotina recebe `correction_capability_disabled` e os outros
+caminhos de reinício seguem. (3) A revogação da credencial de serviço da rotina. Criar
+empresa nova durante uma rodada longa de reinícios pode receber ocupado ou tempo esgotado:
+repita. A trilha grava o evento `operational_case_restart` com
+`authority=reiniciar_por_correcao`, o `CL-N`, o tipo, o candidato, o `request_ref`, a
+rotina e quem concedeu.
+
+**Capacidade ou lote.** A capacidade serve ao uso em escala: depois de uma correção, a rotina
+acha os casos afetados em muitas empresas, sem a proprietária listar nada. O **reinício em
+lote** (seção anterior, 2.14.0) continua para o uso pontual: uma lista fechada de até 100
+casos de uma empresa, com prazo e limite diário, quando a proprietária quer decidir caso a
+caso e a rotina não tem a capacidade. Os dois podem coexistir; a rotina com a capacidade
+não precisa do lote.

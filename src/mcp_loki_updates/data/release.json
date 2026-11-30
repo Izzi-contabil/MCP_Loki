@@ -1,80 +1,84 @@
 {
   "schema_version": 1,
-  "instructions_version": "2.14.0",
-  "contract_version": "2.14.0",
-  "plugin_version": "2.14.0",
+  "instructions_version": "2.15.0",
+  "contract_version": "2.15.0",
+  "plugin_version": "2.15.0",
   "minimum_plugin_version": "2.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-30",
   "domains": {
     "geral": {
-      "metadata_sha256": "efb3ef5ecfac7bb3aef628570036227360d395efaab39346c4544abc16d31998",
-      "content_sha256": "8707fbb6e46a9b4dd8b101de34570af07972555a017aea685bb9ccfc6889fa37"
+      "metadata_sha256": "49e5bf2ec5faf9ff2f9b484e36de3ec2ced9b47f0256f9637223ffb1f231846b",
+      "content_sha256": "7925e9f2e01e44fb59fc42d36a02969e05eb7aaa50ed9a35d467c8e5ee005978"
     },
     "admissao": {
-      "metadata_sha256": "9eebf13cd18d1a0f911f80bbbc51f1151ee1db41996f844d7e76cdb0a27aeb3c",
-      "content_sha256": "db47798d9233c4bfd35d715a34eca31063c67b9019f92ff26df1bc4a94427879"
+      "metadata_sha256": "8dc762b29167f819200d231cab224085e52a51755b872cfca5c514726c83003c",
+      "content_sha256": "904eeaa3e42c58abfb942f0f933f7fda254234ad593edab00867dde78494be07"
     },
     "rescisao": {
-      "metadata_sha256": "73ff6732841ee364a8394b19695904da03c9c4e1fa864ad299106ce6f4f9ecff",
-      "content_sha256": "7014994561527b043f4700ae105c8c24877b11520eadba22fd30f2fbbcf1f5f5"
+      "metadata_sha256": "560d30c90971c389124d0fe0bfcadc64b6559dac5c58fb2472cc548db474aa86",
+      "content_sha256": "774f31dce6b1627253f401f475f2b63e8ce6fa8e6e47227b71120cfc204da121"
     },
     "ferias": {
-      "metadata_sha256": "67570c0ee93052e461d80e9e5b83947ea5882318841f7afb962d6beca9c25b24",
-      "content_sha256": "118b742ae056a1b2a1e35838bb521a9d898f36e218537dec41cd74efbb9aa6bb"
+      "metadata_sha256": "87cddd0403436dbee409643cf8df934b7cc7a30ac402c42c2fbba320a0ae2bd5",
+      "content_sha256": "28ab85a423a2deed1861f266fc509034617d3f37064f68c02eb24cd4c52bf248"
     },
     "decimo_terceiro": {
-      "metadata_sha256": "3be554d6bf8205152010d6020c79d011cd9d71005bd832318b52af9c67df56cb",
+      "metadata_sha256": "fa95f238e72b0ab597fe4f9c39901d0453b2752c59491a825542c60c5f9a7cf0",
       "content_sha256": "cd85d9beb9e53a1d56d51aa330151a048dda7f62546f0a69f354e2c1360262ef"
     },
     "afastamento": {
-      "metadata_sha256": "a5ef0dc4e61699167732c51841c01122db896e181ce4bac7b29e9c4876703994",
+      "metadata_sha256": "d581b37300648e84a1ce9b3296c78e816374ae492dd6f2e1ebdedbfa779ded5e",
       "content_sha256": "2b77212c374df2039a5cfdbd46b4b1003772571f6ed1ff6ad48dc3e336228d33"
     },
     "documentos": {
-      "metadata_sha256": "ce5ce74a62e27487c0b31aefa5bb9aa5d55a8ef7922187802e84acd76578c7ca",
+      "metadata_sha256": "2834ad99ecb554ed8960f4d52100b877c4730c85093e8d669209b55942472de2",
       "content_sha256": "75b78ee747b0ff350093a9bc9c839c167806748d28a554984a12cd79d9105c22"
     },
     "aprovacoes": {
-      "metadata_sha256": "3af667c9963989b28f0475fcbcd5e7483710b557bfa94721170420e3d5ae1ba9",
-      "content_sha256": "4fbb47e402738e74a95426e86ed3a546818f8a37a5388f2e65e3ae16e98586fd"
+      "metadata_sha256": "65992858927c2a1e7a78fdd2abe3c9ba8d30c68dc940c4847fa88c8c9825f7cd",
+      "content_sha256": "95506caa43e0979fea4d6fddb8a87de8c93f8b4deb95d60fd2ed9fdf23e8c888"
     },
     "alteracao_cadastral": {
-      "metadata_sha256": "6a5ab079b780bb19b4eeb517cc34208fc8e215ab5760e3a23583785a69059e65",
+      "metadata_sha256": "65a6624211e874286e0955977da86a9a9fbf287a36fe821ae9389ff351f76aee",
       "content_sha256": "ae8c5841654f017c226b659638afb05596eaf1fc11efd0d70fbc01d13a749d95"
     },
     "ocorrencia": {
-      "metadata_sha256": "8ec18905594b56c6d6b7cf8114e4b5e14fb98ad90b80163632431468b2e644a8",
+      "metadata_sha256": "c190fe04f5d7abcdd6761b662d1de98084fdf0c1077bd150b7b871abf752a671",
       "content_sha256": "eee11e80a6b9ecd50579d6af29d8d6f1ee4a2ee108d07ab678d0d744a81a1561"
     },
     "adiantamento": {
-      "metadata_sha256": "185000b4f3d33116cfbfb5d8a82c64e84a1570454f429f466ec564c2cc2e5398",
+      "metadata_sha256": "bbcdf53676b33650b60279569e91d09759a1ede8ec1e1352313e041d6015117e",
       "content_sha256": "7cb2a02bfa9699e98713715fe7776ac11b915232aa8e90c3412667480b5f20bf"
     },
     "aviso_ferias": {
-      "metadata_sha256": "ccc0d4d38a5b911ac7a641b8478b31b5462c9c64cbc79821477739b542a076d4",
+      "metadata_sha256": "ee395833639242b2f6f5ced872a4271f56328339f44c6effd127b892819829aa",
       "content_sha256": "32899ec8c6c2a0daaf9b93cdac13e3d5ccab5d4cfff6b48ad53652bec56e3f13"
     },
     "aviso_rescisao": {
-      "metadata_sha256": "16e4120101cc6ab3cae34057ea07dd7ea22ec2e9815395507796bae6c02228de",
+      "metadata_sha256": "027977c78ce9104e8f83ced645e6d42b2e63ce1037dfd77b30980887b5a7a21f",
       "content_sha256": "f41aa8c3b08bff48a257ba966c7b0409e658be5dd5866f203bfa578c32dc0700"
     },
     "reajuste_salarial": {
-      "metadata_sha256": "7f6070e09176e9893d6e2f840e4551e0131a2d66c6a99844e728f028bef1d6ac",
+      "metadata_sha256": "69dfe4d9f4459df1f9f7a62dbc54841f750d657cb05934420a950beabc0302d4",
       "content_sha256": "dd97a5f6e2394a802824d0b28012899783736dab8bc9e0cd8ee815b8831a13be"
     },
     "folha_mensal": {
-      "metadata_sha256": "8b360f1cfca124c820ae4d19db4dcc19e20ca29a6c37de6b16e94d9fe58b596f",
-      "content_sha256": "b5e5a33f7a9457e09e39f387f9252161aa4e068f0f3f71d68a8cedc7d5cb4249"
+      "metadata_sha256": "e608dd9293fdf0e0797a03eab38a7f99fb5f1b2f12df5becd7d98c472974cd5e",
+      "content_sha256": "65b6271adeb7c6ca3ca8ecdd648f04aa64a4b2257a6e4bd386da003f17893d36"
+    },
+    "reinicio_por_correcao": {
+      "metadata_sha256": "1d4368b0bf3cac18a3d9d7bdba0a4d0e61365901a0a11a61a44a139b2d832bdf",
+      "content_sha256": "7ee6aed27e9598dd68cc45e01eb12108c11151346b2afc9acddb13df0fdf30fc"
     }
   },
   "changes": {
     "backend": [
-      "Histórico das edições anteriores (2.2 a 2.13.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
-      "Contrato2.14.0 sem ferramenta nova e sem capacidade nova: o schema de preparar_autorizacao ganha a variante restart_batch (reinício autorizado em lote por correção, ADR-041), então a conta de quem autoriza precisa de Refresh do conector e conversa nova; a rotina executa por receive_case_data com loki.case-restart-authorized/1 e não precisa. Backend já publicado no Project-loki (schema 0069); o tools/list mudou só em preparar_autorizacao; mínimo do plugin 2.0.0."
+      "Histórico das edições anteriores (2.2 a 2.14.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
+      "Contrato2.15.0 com capacidade nova e sem ferramenta nova: o enum de capacidades de preparar_autorizacao ganha reiniciar_por_correcao (reinício por correção como capacidade delegada, ADR-045), então a conta de quem concede precisa de Refresh do conector e conversa nova; a rotina executa por receive_case_data com loki.case-restart-correction/1 e não precisa. Backend já publicado no Project-loki (origin/main 72025010); mínimo do plugin 2.0.0."
     ],
     "instructions": [
-      "Histórico das edições anteriores (2.2 a 2.13.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
-      "Instruções2.14.0: aprovacoes (concessão, revogação, reautorização e conduta por código), folha_mensal, admissao e rescisao (execução pela rotina e recusas) e geral (aviso da versão; o aviso da 2.13.0 vira Continua; os avisos anteriores à 2.12.0, sem objeto depois do recadastro dos conectores, foram aposentados e a regra de reiniciar a folha com sufixo do motor foi para folha_mensal) e aprovacoes/admissao/rescisao/folha_mensal (correções da revisão: replayed, item que não volta a valer, tirar caso do lote)."
+      "Histórico das edições anteriores (2.2 a 2.14.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
+      "Instruções2.15.0: domínio novo reinicio_por_correcao (rotina: o envelope da capacidade e o roteiro do reinício em lote da 2.14.0, movido de folha_mensal, admissao e rescisao, que ficam com ponteiro); aprovacoes (a capacidade, quem concede, como conceder e revogar, o que não existe e os freios); ferias (ponteiro) e geral (aviso da versão; o da 2.14.0 vira Continua)."
     ],
     "compatible_tools": [
       "loki_obter_instrucoes",
@@ -84,8 +88,8 @@
       "Contrato2.0.0 retira ferramentas de extração e execução especial; migrar para get_process_contract e receive_case_data. Cliente1.x declarado é incompatível."
     ],
     "plugin": [
-      "Histórico das edições anteriores (2.2 a 2.13.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
-      "Plugin2.14.0 espelha a 2.14.0 em WORKFLOWS (seção 2.14.0), CAPACIDADES_DP, operar-loki e registrar-problema-loki; sem ferramenta nova, Refresh do conector só na conta de quem autoriza; wheel0.4.40 preparado não comprova instalação ou uso. Wheel0.4.39 permanece imutável."
+      "Histórico das edições anteriores (2.2 a 2.14.0): docs/MCP_UPDATES.md; esta lista guarda só a versão corrente.",
+      "Plugin2.15.0 espelha a 2.15.0 em WORKFLOWS (seção 2.15.0), CAPACIDADES_DP, operar-loki e registrar-problema-loki; sem ferramenta nova, Refresh do conector só na conta de quem concede; wheel0.4.41 preparado não comprova instalação ou uso. Wheel0.4.40 permanece imutável."
     ]
   }
 }

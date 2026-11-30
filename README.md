@@ -1,5 +1,17 @@
-# MCP Loki — contrato operacional 2.14.0
-Candidata **provider 0.4.40 / contrato, instruções e plugin 2.14.0**, 28/11/2026:
+# MCP Loki — contrato operacional 2.15.0
+Candidata **provider 0.4.41 / contrato, instruções e plugin 2.15.0**, 30/11/2026:
+reinício por correção como capacidade delegada (`reiniciar_por_correcao`, ADR-045): a
+proprietária concede à rotina, por empresa e processo, a capacidade de reiniciar sozinha,
+caso a caso, um caso em `aguardando_revisao` citando o `CL-N`
+(`receive_case_data` com `loki.case-restart-correction/1`), sem lista nem teto de volume. Tem
+efeito em admissão, rescisão, férias e folha mensal; só a proprietária a acrescenta. O enum de
+capacidades de `preparar_autorizacao` ganha um valor, então a conta de quem concede precisa
+de **Refresh do conector e conversa nova** além de atualizar o plugin; a rotina não precisa. O
+domínio novo `reinicio_por_correcao` (16 domínios) reúne o roteiro da rotina, inclusive o do
+lote da 2.14.0, que saiu de `folha_mensal`, `admissao` e `rescisao`. O backend já está publicado
+(Project-loki `origin/main` `72025010`).
+
+Edição anterior **provider 0.4.40 / contrato, instruções e plugin 2.14.0**, 28/11/2026:
 reinício autorizado em lote por correção (`restart_batch`, ADR-041): a proprietária
 autoriza, por `preparar_autorizacao` e `aplicar_autorizacao`, uma lista fechada de casos em
 `aguardando_revisao` (admissão, rescisão e folha mensal) e a rotina os reinicia por
