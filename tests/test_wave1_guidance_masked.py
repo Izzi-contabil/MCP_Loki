@@ -122,8 +122,8 @@ def assert_all(guide: str, required: tuple[str, ...]) -> None:
 def test_versions_follow_the_additive_contract_patch() -> None:
     provider = InstructionsProvider()
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["minimum_plugin_version"] == "2.0.0"
     for version in (

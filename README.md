@@ -1,5 +1,10 @@
 # MCP Loki — contrato operacional 2.15.0
-Candidata **provider 0.4.41 / contrato, instruções e plugin 2.15.0**, 30/11/2026:
+Candidata **provider 0.4.42 / instruções 2.15.1** (contrato e plugin seguem 2.15.0), 09/12/2026:
+entrega só de texto, sem Refresh do conector nem atualização do plugin. O domínio `folha_mensal`
+ganha o reflexo no DSR com mais de uma verba na base (a verba sem lançamento soma zero quando
+outra tem valor; enviar toda verba da base que a pessoa teve). Detalhe em `docs/MCP_UPDATES.md`.
+
+Entrega anterior, **provider 0.4.41 / contrato, instruções e plugin 2.15.0**, 30/11/2026:
 reinício por correção como capacidade delegada (`reiniciar_por_correcao`, ADR-045): a
 proprietária concede à rotina, por empresa e processo, a capacidade de reiniciar sozinha,
 caso a caso, um caso em `aguardando_revisao` citando o `CL-N`

@@ -1,5 +1,34 @@
 # Atualizações MCP Loki — contrato 2.15.0
 
+## Candidata 0.4.42 / instruções 2.15.1 — 09/12/2026
+
+Entrega **só de texto**: sem ferramenta, schema ou capacidade nova, **sem Refresh do
+conector e sem atualizar o plugin**. O contrato (2.15.0) e o plugin (2.15.0) ficam onde
+estavam; as instruções sobem para 2.15.1 e o provider sobe um patch (0.4.42). Mínimo 2.0.0
+permanece. Wheel 0.4.41 permanece imutável. O texto chega com o deploy do backend.
+
+Backend lido em `origin/main` do Project-loki (`2dacd569`, PR #459, já publicado em
+09/12/2026): `calculators/folha.py` (função `resolver`, dentro de `_valorizar_verbas`),
+`services/payroll_ratio_contract.py` (`base.base_without_launch`, servido em
+`get_company_onboarding_contract`, sob `company_setup.payroll_quantity_ratio`) e os testes `tests/unit/test_ratio_payroll_masked.py`,
+`tests/unit/test_calculators_folha.py::test_base_composta_sem_componente_recusa_com_motivo`
+e `tests/integration/test_payroll_ratio_contract_masked.py`.
+
+- **Reflexo no DSR com mais de uma verba na base (`folha_mensal`).** Na fórmula
+  `base_composta_razao_quantidades`, a rubrica-base sem lançamento do funcionário soma
+  zero quando outra base tem valor (antes a folha inteira era recusada com
+  `rubrica_base_sem_valor`). Sem nenhuma base com valor a recusa continua.
+  `base_composta_proporcional` não muda: toda `rubricas_base` precisa de valor.
+- **Cuidado de quem monta a folha.** O Loki não distingue verba que não ocorreu de verba
+  que não foi enviada: a instrução manda enviar toda verba da base que a pessoa teve no
+  mês, porque a que faltar não gera recusa e o reflexo sai menor.
+
+Domínios: `folha_mensal` (item novo depois de "Base da hora com outras verbas") e `geral`
+(aviso 2.15.1, sem ação da operadora; o aviso da 2.15.0 vira "Continua", com o mesmo
+conteúdo). Nos outros 14 domínios o texto não muda; versão e data do metadado acompanham
+a entrega, como nas anteriores. Plugin: nada mudou. Wheel preparado não comprova
+publicação, instalação ou uso.
+
 ## Candidata 0.4.41 / contrato, instruções e plugin 2.15.0 — 30/11/2026
 
 O contrato sobe de 2.14.0 para 2.15.0 porque o enum de capacidades do schema de

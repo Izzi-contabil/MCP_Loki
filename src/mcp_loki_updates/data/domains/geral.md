@@ -1,16 +1,18 @@
 # Operação do Loki
 
-## O que mudou nesta versão (2.15.0)
+## O que mudou nesta versão (2.15.1)
 
 Atualizações devem ser imperceptíveis para a operadora: mostre este aviso uma vez,
 curto. O Loki pode chegar em partes: cada item vale quando a resposta servida mostrar o sinal indicado; sem o sinal,
 siga a orientação anterior do mesmo domínio.
 
-**Exige ação da operadora (2.15.0):** atualizar o plugin instalado e, só para quem administra a rotina por
-`preparar_autorizacao` (o enum de capacidades ganhou `reiniciar_por_correcao`), **Refresh do conector e conversa nova**; a rotina não precisa.
-O domínio novo `reinicio_por_correcao` é da rotina.
+**Exige ação da operadora (2.15.1):** nenhuma; só texto. Reflexo no DSR com base de mais de uma verba: `folha_mensal`.
 
-**Vale quando o Loki for publicado:** nada pendente; o backend da capacidade já está publicado.
+**Vale quando o Loki for publicado:** nada pendente; o cálculo do reflexo já está publicado.
+
+**Continua da 2.15.0:** atualizar o plugin instalado e, só para quem administra a rotina por
+`preparar_autorizacao` (o enum de capacidades ganhou `reiniciar_por_correcao`), **Refresh do conector e conversa nova**; a rotina não precisa.
+O domínio novo `reinicio_por_correcao` é da rotina; o backend da capacidade já está publicado.
 
 **Continua da 2.14.0:** o reinício em lote já publicado (variante `restart_batch` de `preparar_autorizacao`;
 Refresh só de quem autoriza) segue válido; seu roteiro da rotina mudou para `reinicio_por_correcao`.

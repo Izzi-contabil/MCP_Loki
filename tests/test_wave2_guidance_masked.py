@@ -133,8 +133,8 @@ def assert_all(guide: str, required: tuple[str, ...]) -> None:
 def test_versions_follow_the_new_contract_minor() -> None:
     provider = InstructionsProvider()
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["recommended_plugin_version"] == "2.15.0"
     assert metadata["minimum_plugin_version"] == "2.0.0"
@@ -169,7 +169,7 @@ def test_versions_follow_the_new_contract_minor() -> None:
     ]
     for path in DOMAINS.glob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
-        assert data["version"] == "2.15.0", path.name
+        assert data["version"] == "2.15.1", path.name
         assert data["compatibility"]["mcp_contract_version"] == "2.15.0", path.name
     for path in DOMAINS.glob("*.md"):
         assert len(path.read_bytes()) <= 65536, path.name
@@ -181,7 +181,7 @@ def test_general_keeps_the_28_refresh_reminder() -> None:
     notice = guide[: guide.index("## Reaproveitar respostas e causas persistidas")]
     assert_all(
         notice,
-        ("**Exige ação da operadora (2.15.0):**",),
+        ("**Exige ação da operadora (2.15.1):**",),
     )
     assert "**Continua da 2.8.0**" not in notice
     # 2.14.0: o aviso da 2.8.0 foi aposentado; as mesmas ferramentas e o transporte sem Refresh

@@ -137,15 +137,15 @@ def domain() -> str:
 def test_collective_domain_is_served_with_the_new_contract() -> None:
     provider = InstructionsProvider()
     guide = provider.get("reajuste_salarial")
-    assert guide["version"] == "2.15.0"
+    assert guide["version"] == "2.15.1"
     assert guide["compatibility"]["mcp_contract_version"] == "2.15.0"
     assert guide["permissions"] == {
         "capabilities": ["consultar"],
         "processes": ["reajuste_salarial"],
     }
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["minimum_plugin_version"] == "2.0.0"
     for version in (

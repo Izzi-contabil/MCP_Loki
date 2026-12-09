@@ -1,7 +1,7 @@
 {
   "dominio": "aprovacoes",
-  "version": "2.15.0",
-  "updated_at": "2026-11-30",
+  "version": "2.15.1",
+  "updated_at": "2026-12-09",
   "compatibility": {
     "mcp_contract_version": "2.15.0",
     "minimum_plugin_version": "2.0.0",

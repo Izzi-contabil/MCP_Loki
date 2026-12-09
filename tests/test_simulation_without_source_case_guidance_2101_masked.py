@@ -32,7 +32,7 @@ def flat(value: str) -> str:
 
 def test_general_notice_needs_no_refresh_and_keeps_the_previous_one() -> None:
     guide = (DOMAINS / "geral.md").read_text(encoding="utf-8")
-    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.0)")
+    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.1)")
     notice = flat(guide[: guide.index("## Reaproveitar respostas e causas persistidas")])
     # 2.14.0: avisos anteriores à 2.12.0 aposentados (sem objeto depois do recadastro dos
     # conectores no endereço novo); cada regra que eles apontavam segue no domínio próprio.
@@ -89,8 +89,8 @@ def test_plugin_mirrors_the_simulation_without_requiring_refresh() -> None:
 def test_release_versions_and_hashes() -> None:
     provider = InstructionsProvider()
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["recommended_plugin_version"] == "2.15.0"
     release = json.loads(RELEASE.read_text(encoding="utf-8"))
