@@ -40,7 +40,7 @@ def routine_section(domain: str = ROUTINE_DOMAIN) -> str:
 
 def test_general_notice_keeps_the_2140_refresh_as_continues_after_the_2150_notice() -> None:
     guide = (DOMAINS / "geral.md").read_text(encoding="utf-8")
-    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.0)")
+    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.1)")
     assert "## O que mudou nesta versão (2.14.0)" not in guide
     assert "## O que mudou nesta versão (2.13.0)" not in guide
     notice = flat(guide[: guide.index("## Reaproveitar respostas e causas persistidas")])
@@ -59,7 +59,7 @@ def test_general_notice_keeps_the_2140_refresh_as_continues_after_the_2150_notic
     # O reinício em lote já está publicado: o aviso não o condiciona à publicação futura.
     assert "reinício em lote (seções 2.14.0) quando" not in notice
     order = (
-        "**Exige ação da operadora (2.15.0):**",
+        "**Exige ação da operadora (2.15.1):**",
         "**Vale quando o Loki for publicado:**",
         "**Continua da 2.14.0:**",
         "**Continua da 2.13.0:**",

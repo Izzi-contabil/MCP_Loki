@@ -50,17 +50,21 @@ def bullet(section: str, label: str) -> str:
     return rest[: min(stops)] if stops else rest
 
 
+def updates_text() -> str:
+    return (ROOT / "docs/MCP_UPDATES.md").read_text(encoding="utf-8")
+
+
 def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
     provider = InstructionsProvider()
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["recommended_plugin_version"] == "2.15.0"
     assert metadata["minimum_plugin_version"] == "2.0.0"
     assert len(provider.domains()) == 16 and provider.domains()[-1] == NEW
     new = provider.get(NEW)
-    assert new["version"] == "2.15.0" and new["updated_at"] == "2026-11-30"
+    assert new["version"] == "2.15.1" and new["updated_at"] == "2026-12-09"
     # A rotina não tem `decidir_chat`: o domínio exige só `consultar` em um dos quatro processos.
     assert new["permissions"] == {
         "capabilities": ["consultar"],
@@ -70,10 +74,10 @@ def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
     manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     assert manifest["version"] == "2.15.0"
     release = json.loads(RELEASE.read_text(encoding="utf-8"))
-    assert release["updated_at"] == "2026-11-30"
+    assert release["updated_at"] == "2026-12-09"
     for category, prefix in (
         ("backend", "Contrato2.15.0"),
-        ("instructions", "Instruções2.15.0"),
+        ("instructions", "Instruções2.15.1"),
         ("plugin", "Plugin2.15.0"),
     ):
         entries = release["changes"][category]
@@ -81,8 +85,11 @@ def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
         assert entries[1].startswith(prefix), category
     assert "já publicado" in release["changes"]["backend"][1]
     assert "ainda fora de" not in json.dumps(release["changes"])
-    assert "reiniciar_por_correcao" in release["changes"]["backend"][1]
-    assert "preparar_autorizacao" in release["changes"]["backend"][1]
+    # A lista guarda só a versão corrente (2.15.1); a nota da capacidade está em
+    # docs/MCP_UPDATES.md.
+    assert "reiniciar_por_correcao" not in release["changes"]["backend"][1]
+    assert "reiniciar_por_correcao" in updates_text()
+    assert "preparar_autorizacao" in updates_text()
     assert set(release["domains"]) == set(provider.domains())
     for name, hashes in release["domains"].items():
         for suffix, key in (("md", "content_sha256"), ("json", "metadata_sha256")):
@@ -100,12 +107,13 @@ def test_versions_domain_metadata_and_hashes_follow_the_release() -> None:
 
 def test_general_notice_leads_with_the_2150_refresh_only_for_who_grants() -> None:
     guide = (DOMAINS / "geral.md").read_text(encoding="utf-8")
-    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.0)")
+    assert guide.index("\n## ") + 1 == guide.index("## O que mudou nesta versão (2.15.1)")
     notice = flat(guide[: guide.index("## Reaproveitar respostas e causas persistidas")])
     assert_all(
         notice,
         (
-            "**Exige ação da operadora (2.15.0):** atualizar o plugin instalado",
+            "**Exige ação da operadora (2.15.1):** nenhuma; só texto",
+            "**Continua da 2.15.0:** atualizar o plugin instalado",
             "só para quem administra a rotina por `preparar_autorizacao`",
             "o enum de capacidades ganhou `reiniciar_por_correcao`",
             "**Refresh do conector e conversa nova**",

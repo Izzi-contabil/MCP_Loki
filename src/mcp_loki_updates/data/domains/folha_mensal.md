@@ -494,6 +494,17 @@ verba.
   cheio. Num mês com admissão, férias ou afastamento a hora sai menor que a das
   súmulas. Serve a quem tem jornada única e mês cheio; fora disso, não declare
   e registre a limitação.
+- **Reflexo no DSR com mais de uma verba na base** (2.15.1;
+  `base_composta_razao_quantidades`, por exemplo hora extra de 50% e de 100%):
+  a verba da base **sem lançamento da pessoa soma zero** quando outra verba da
+  base tem valor; antes a folha inteira era recusada (`rubrica_base_sem_valor`).
+  Sem **nenhuma** verba da base com valor a recusa continua: não lance o
+  reflexo de quem não teve a base. O Loki não distingue verba que não ocorreu
+  de verba que não foi enviada: **envie toda verba da base que a pessoa teve no
+  mês**; a que faltar não gera recusa e o reflexo sai menor. Sinal:
+  `company_setup.payroll_quantity_ratio.base.base_without_launch` em
+  `get_company_onboarding_contract`. Não vale para
+  `base_composta_proporcional`, em que toda `rubricas_base` precisa de valor.
 - **Percentual individual por pessoa** (quinquênio, 5/10/15%): **ainda não
   existe**. O `parametro_individual` aceita só insalubridade, periculosidade,
   pensão alimentícia e vale-transporte, e o cadastro não tem percentual por

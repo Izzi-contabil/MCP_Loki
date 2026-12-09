@@ -26,8 +26,8 @@ CONTRACT = ROOT / "tests/fixtures/company_esocial_contract_masked.json"
 def test_esocial_release_is_additive_and_keeps_old_clients_and_authority() -> None:
     provider = InstructionsProvider()
     metadata = provider.metadata()
-    assert metadata["provider_version"] == "0.4.41"
-    assert metadata["instructions_version"] == "2.15.0"
+    assert metadata["provider_version"] == "0.4.42"
+    assert metadata["instructions_version"] == "2.15.1"
     assert metadata["mcp_contract_version"] == "2.15.0"
     assert metadata["minimum_plugin_version"] == "2.0.0"
     assert metadata["recommended_plugin_version"] == "2.15.0"
